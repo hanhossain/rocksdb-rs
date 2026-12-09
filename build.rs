@@ -36,6 +36,8 @@ fn main() {
             .define("WITH_TESTS", "NO")
             .define("FROM_CARGO", "ON")
             .define("WITH_GFLAGS", "OFF")
+            .define("CMAKE_COLOR_DIAGNOSTICS", "ON")
+            .env("CLICOLOR_FORCE", "1")
             .build_target("rocksdb")
             .build();
         println!("cargo::rustc-link-search=native={}/build", dst.display());
