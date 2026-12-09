@@ -1174,9 +1174,9 @@ endif ()
 # Tests are excluded from Release builds
 CMAKE_DEPENDENT_OPTION(WITH_TESTS "build with tests" ON
         "CMAKE_BUILD_TYPE STREQUAL Debug" OFF)
-option(WITH_BENCHMARK_TOOLS "build with benchmarks" ON)
-option(WITH_CORE_TOOLS "build with ldb and sst_dump" ON)
-option(WITH_TOOLS "build with tools" ON)
+option(WITH_BENCHMARK_TOOLS "build with benchmarks" OFF)
+option(WITH_CORE_TOOLS "build with ldb and sst_dump" OFF)
+option(WITH_TOOLS "build with tools" OFF)
 
 # TODO: remove JNI
 if (WITH_TESTS OR WITH_BENCHMARK_TOOLS OR WITH_TOOLS)
@@ -1487,7 +1487,7 @@ if (WITH_BENCHMARK_TOOLS)
             ${ROCKSDB_LIB} ${GFLAGS_LIB} ${FOLLY_LIBS})
 endif ()
 
-option(WITH_TRACE_TOOLS "build with trace tools" ON)
+option(WITH_TRACE_TOOLS "build with trace tools" OFF)
 if (WITH_TRACE_TOOLS)
     add_executable(block_cache_trace_analyzer${ARTIFACT_SUFFIX}
             tools/block_cache_analyzer/block_cache_trace_analyzer_tool.cc)
