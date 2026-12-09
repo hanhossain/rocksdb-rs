@@ -1,5 +1,6 @@
 # C++
 /build
+/build-*
 /cmake-build-*
 /.cache
 CMakeUserPresets.json

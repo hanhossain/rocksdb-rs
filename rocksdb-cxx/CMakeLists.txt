@@ -103,7 +103,7 @@ option(WITH_WINDOWS_UTF8_FILENAMES "use UTF8 as characterset for opening files, 
 if (WITH_WINDOWS_UTF8_FILENAMES)
     add_definitions(-DROCKSDB_WINDOWS_UTF8_FILENAMES)
 endif ()
-option(ROCKSDB_BUILD_SHARED "Build shared versions of the RocksDB libraries" ON)
+option(ROCKSDB_BUILD_SHARED "Build shared versions of the RocksDB libraries" OFF)
 
 if ($ENV{CIRCLECI})
     message(STATUS "Build for CircieCI env, a few tests may be disabled")
@@ -1174,9 +1174,9 @@ endif ()
 # Tests are excluded from Release builds
 CMAKE_DEPENDENT_OPTION(WITH_TESTS "build with tests" ON
         "CMAKE_BUILD_TYPE STREQUAL Debug" OFF)
-option(WITH_BENCHMARK_TOOLS "build with benchmarks" ON)
-option(WITH_CORE_TOOLS "build with ldb and sst_dump" ON)
-option(WITH_TOOLS "build with tools" ON)
+option(WITH_BENCHMARK_TOOLS "build with benchmarks" OFF)
+option(WITH_CORE_TOOLS "build with ldb and sst_dump" OFF)
+option(WITH_TOOLS "build with tools" OFF)
 
 # TODO: remove JNI
 if (WITH_TESTS OR WITH_BENCHMARK_TOOLS OR WITH_TOOLS)
@@ -1193,9 +1193,9 @@ if (WITH_TESTS OR WITH_BENCHMARK_TOOLS)
             test_util/testharness.cc)
     if (NOT FROM_CARGO)
         target_include_directories(testharness PUBLIC ${ROCKSDBRS_CXXBRIDGE})
-        target_link_libraries(testharness rocksdb_rs)
+        target_link_libraries(testharness PUBLIC ${ROCKSDB_LIB})
     endif ()
-    target_link_libraries(testharness gtest)
+    target_link_libraries(testharness PRIVATE gtest)
 
 endif ()
 
@@ -1439,7 +1439,7 @@ if (WITH_TESTS)
                 OUTPUT_NAME ${exename}${ARTIFACT_SUFFIX}
         )
         target_link_libraries(${exename}${ARTIFACT_SUFFIX}
-                PRIVATE testutillib${ARTIFACT_SUFFIX} testharness gtest ${THIRDPARTY_LIBS} ${ROCKSDB_LIB})
+                PRIVATE ${TESTUTILLIB} testharness ${THIRDPARTY_LIBS})
         if (NOT "${exename}" MATCHES "db_sanity_test")
             gtest_discover_tests(${exename} DISCOVERY_TIMEOUT 120)
             add_dependencies(check ${exename}${ARTIFACT_SUFFIX})
@@ -1474,7 +1474,7 @@ if (WITH_BENCHMARK_TOOLS)
     add_executable(table_reader_bench${ARTIFACT_SUFFIX}
             table/table_reader_bench.cc)
     target_link_libraries(table_reader_bench${ARTIFACT_SUFFIX}
-            ${ROCKSDB_LIB} testharness ${GFLAGS_LIB} ${FOLLY_LIBS})
+            testharness ${GFLAGS_LIB} ${FOLLY_LIBS})
 
     add_executable(filter_bench${ARTIFACT_SUFFIX}
             util/filter_bench.cc)
@@ -1487,7 +1487,7 @@ if (WITH_BENCHMARK_TOOLS)
             ${ROCKSDB_LIB} ${GFLAGS_LIB} ${FOLLY_LIBS})
 endif ()
 
-option(WITH_TRACE_TOOLS "build with trace tools" ON)
+option(WITH_TRACE_TOOLS "build with trace tools" OFF)
 if (WITH_TRACE_TOOLS)
     add_executable(block_cache_trace_analyzer${ARTIFACT_SUFFIX}
             tools/block_cache_analyzer/block_cache_trace_analyzer_tool.cc)
