@@ -23,6 +23,11 @@ fn main() {
     let includes = ["rocksdb-cxx/include", "rocksdb-cxx"];
     let mut config = cxx_build::bridges(&bridges);
 
+    if !config.get_compiler().is_like_clang() {
+        println!("cargo::error=Must use a clang compiler");
+        return;
+    }
+
     config
         .includes(&includes)
         .std("c++17")
