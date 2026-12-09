@@ -103,7 +103,7 @@ option(WITH_WINDOWS_UTF8_FILENAMES "use UTF8 as characterset for opening files, 
 if (WITH_WINDOWS_UTF8_FILENAMES)
     add_definitions(-DROCKSDB_WINDOWS_UTF8_FILENAMES)
 endif ()
-option(ROCKSDB_BUILD_SHARED "Build shared versions of the RocksDB libraries" ON)
+option(ROCKSDB_BUILD_SHARED "Build shared versions of the RocksDB libraries" OFF)
 
 if ($ENV{CIRCLECI})
     message(STATUS "Build for CircieCI env, a few tests may be disabled")
